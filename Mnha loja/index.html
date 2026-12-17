@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Afta-place | Marketplace Multi-Lojas & Serviços Profissionais</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Barra Superior Promocional + Redes Sociais -->
+    <div class="top-banner">
+        <div class="top-banner-inner">
+            <span>AFTA-PLACE — TUDO EM UM SÓ MERCADO | VAREJO, GROSSISTA & SERVIÇOS PROFISSIONAIS</span>
+            <div class="top-social">
+                <span>Siga-nos:</span>
+                <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+                <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
+                <a href="https://tiktok.com" target="_blank" rel="noopener">TikTok</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cabeçalho Principal -->
+    <header class="navbar">
+        <div class="logo-area" onclick="mudarCategoria('todos', document.querySelector('.cat-btn'))">
+            <div class="logo">Afta<span>-place</span></div>
+            <small class="logo-sub">GLOBAL & LOCAL MARKET</small>
+        </div>
+
+        <div class="search-box">
+            <input type="text" id="campo-busca" placeholder="Pesquisar produtos, lojas, grossistas ou profissionais..." oninput="filtrarProdutos()">
+            <button type="button" class="search-icon-btn" onclick="filtrarProdutos()">Buscar</button>
+        </div>
+
+        <div class="header-acoes">
+            <button type="button" class="cliente-btn" id="btn-area-cliente" onclick="abrirModalCliente()">
+                👤 Entrar / Cadastrar
+            </button>
+            <button type="button" class="vender-btn" onclick="abrirModalLoja()">
+                🏪 Abrir Minha Loja
+            </button>
+            <button type="button" class="cart-btn" onclick="abrirCarrinho()">
+                🛒 Carrinho (<span id="contador-carrinho">0</span>)
+            </button>
+        </div>
+    </header>
+
+    <!-- Faixa de Status do Cliente VIP (aparece quando logado/cadastrado) -->
+    <div class="vip-bar" id="vip-bar" style="display: none;">
+        <span id="vip-mensagem"></span>
+        <button type="button" class="vip-sair-btn" onclick="sairCliente()">Sair da conta</button>
+    </div>
+
+    <!-- Menu de Todas as Categorias (Inspirado na Shein + Alibaba) -->
+    <nav class="categorias">
+        <button type="button" class="cat-btn ativo" onclick="mudarCategoria('todos', this)">Todos</button>
+        <button type="button" class="cat-btn" onclick="mudarCategoria('vestuario', this)">Vestuários</button>
+        <button type="button" class="cat-btn" onclick="mudarCategoria('calcados', this)">Calçados</button>
+        <button type="button" class="cat-btn" onclick="mudarCategoria('cosmeticos', this)">Cosméticos</button>
+        <button type="button" class="cat-btn" onclick="mudarCategoria('perfumaria', this)">Perfumarias</button>
+        <button type="button" class="cat-btn" onclick="mudarCategoria('joalharia', this)">Joalharias</button>
+        <button type="button" class="cat-btn" onclick="mudarCategoria('eletronicos', this)">Eletrônicos</button>
+        <button type="button" class="cat-btn" onclick="mudarCategoria('mobilias', this)">Mobílias</button>
+        <button type="button" class="cat-btn" onclick="mudarCategoria('bazar', this)">Bazares</button>
+        <button type="button" class="cat-btn" onclick="mudarCategoria('ferragem', this)">Ferragens</button>
+        <button type="button" class="cat-btn tag-especial-grossista" onclick="mudarCategoria('grossista', this)">📦 Grossistas</button>
+        <button type="button" class="cat-btn tag-especial-servicos" onclick="mudarCategoria('profissionais', this)">🛠️ Profissionais Liberais</button>
+    </nav>
+
+    <!-- Banner Hero (Preto, Azul, Castanho e Verde Militar) -->
+    <section class="hero-banner">
+        <div class="hero-conteudo">
+            <div class="hero-badges">
+                <span class="badge-militar">✓ Lojas Verificadas</span>
+                <span class="badge-castanho">★ 10% OFF para Clientes Regulares</span>
+                <span class="badge-azul">⚡ Varejo, Grosso & Serviços</span>
+            </div>
+            <h1>BEM-VINDO AO AFTA-PLACE</h1>
+            <p>O maior ecossistema de compras e prestação de serviços. Encontre lojas de confiança, compras a grosso e os melhores profissionais liberais em um só lugar.</p>
+            <div class="hero-cta-grupo">
+                <button type="button" class="hero-btn-primario" onclick="abrirModalCliente()">Cadastrar como Cliente (Ganhe 10% OFF)</button>
+                <button type="button" class="hero-btn-secundario" onclick="abrirModalLoja()">Criar Minha Loja Virtual</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destaques Rápidos do Ecossistema (Estilo Alibaba / Shein) -->
+    <section class="ecossistema-cards container">
+        <div class="eco-box eco-azul" onclick="mudarCategoria('grossista', document.querySelector('.tag-especial-grossista'))">
+            <span class="eco-tag">ATACADO & REVENDA</span>
+            <h3>Central Grossista</h3>
+            <p>Compre fardos e lotes direto dos maiores armazenistas com preço de fábrica.</p>
+        </div>
+        <div class="eco-box eco-militar" onclick="mudarCategoria('profissionais', document.querySelector('.tag-especial-servicos'))">
+            <span class="eco-tag">SERVIÇOS SOB DEMANDA</span>
+            <h3>Profissionais Liberais</h3>
+            <p>Eletricistas, técnicos, designers, contabilistas e especialistas avaliados.</p>
+        </div>
+        <div class="eco-box eco-castanho" onclick="abrirModalCliente()">
+            <span class="eco-tag">CLUBE FIDELIDADE</span>
+            <h3>Desconto Cliente Regular</h3>
+            <p>Registe-se grátis e receba desconto automático em todas as compras.</p>
+        </div>
+    </section>
+
+    <!-- Vitrine Principal -->
+    <main class="container">
+        <div class="vitrine-topo">
+            <div>
+                <h2 id="titulo-secao">Explorar Ofertas & Serviços</h2>
+                <p class="vitrine-subtitulo">Selecione produtos de várias lojas ou contrate profissionais num único pedido</p>
+            </div>
+            <span id="contador-produtos" class="qtd-produtos"></span>
+        </div>
+        <div class="grid-produtos" id="vitrine-produtos"></div>
+    </main>
+
+    <!-- Rodapé Completo com Redes Sociais -->
+    <footer class="footer-afta">
+        <div class="footer-grid">
+            <div>
+                <div class="logo footer-logo">Afta<span>-place</span></div>
+                <p class="footer-desc">Plataforma multi-lojas e prestação de serviços profissionais. Conectando clientes, comerciantes e especialistas com segurança.</p>
+            </div>
+            <div>
+                <h4>Para Clientes</h4>
+                <ul>
+                    <li><a href="#" onclick="abrirModalCliente(); return false;">Criar Conta Cliente VIP</a></li>
+                    <li><a href="#" onclick="mudarCategoria('grossista', null); return false;">Compras a Grosso</a></li>
+                    <li><a href="#" onclick="mudarCategoria('profissionais', null); return false;">Contratar Profissionais</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Para Lojistas & Profissionais</h4>
+                <ul>
+                    <li><a href="#" onclick="abrirModalLoja(); return false;">Abrir Loja Virtual Paga</a></li>
+                    <li><a href="#" onclick="abrirModalLoja(); return false;">Cadastrar Serviço Profissional</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Siga o Afta-place</h4>
+                <p class="footer-desc">Acompanhe promoções diárias e novas lojas parceiras:</p>
+                <div class="social-links-footer">
+                    <a href="https://instagram.com" target="_blank" rel="noopener" class="social-pill">Instagram</a>
+                    <a href="https://facebook.com" target="_blank" rel="noopener" class="social-pill">Facebook</a>
+                    <a href="https://tiktok.com" target="_blank" rel="noopener" class="social-pill">TikTok</a>
+                    <a href="https://wa.me/258840000000" target="_blank" rel="noopener" class="social-pill">WhatsApp</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2026 Afta-place Marketplace — Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <!-- Janela Lateral: Carrinho de Compras (Com Cálculo de Desconto VIP) -->
+    <div class="carrinho-overlay" id="carrinho-modal">
+        <div class="carrinho-painel">
+            <div class="carrinho-topo">
+                <h3>Seu Carrinho — Afta-place</h3>
+                <button type="button" class="fechar-btn" onclick="fecharCarrinho()">✕</button>
+            </div>
+
+            <div class="carrinho-itens" id="lista-carrinho">
+                <p class="vazio-msg">Seu carrinho está vazio.</p>
+            </div>
+
+            <div class="carrinho-rodape">
+                <div class="resumo-linha">
+                    <span>Subtotal:</span>
+                    <span id="valor-subtotal">0 MT</span>
+                </div>
+                <div class="resumo-linha desconto-linha" id="linha-desconto" style="display: none;">
+                    <span>Desconto Cliente Regular (10%):</span>
+                    <strong id="valor-desconto">- 0 MT</strong>
+                </div>
+                <div class="total-linha">
+                    <span>Total a Pagar:</span>
+                    <strong id="valor-total">0 MT</strong>
+                </div>
+                <button type="button" class="finalizar-btn" onclick="finalizarCompra()">Finalizar Pedido no WhatsApp</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 1: Cadastro / Login de Cliente Regular (Desconto 10%) -->
+    <div class="modal-centro-overlay" id="modal-cliente">
+        <div class="modal-centro-box">
+            <div class="carrinho-topo">
+                <h3>Área do Cliente — Afta-place</h3>
+                <button type="button" class="fechar-btn" onclick="fecharModalCliente()">✕</button>
+            </div>
+            <p class="modal-desc">Cadastre-se como cliente regular e ganhe <strong>10% de desconto automático</strong> em todas as lojas e serviços da plataforma!</p>
+            <form id="form-cadastro-cliente" class="form-modal" onsubmit="salvarCliente(event)">
+                <input type="text" id="cliente-nome" placeholder="Seu nome completo" required>
+                <input type="tel" id="cliente-telefone" placeholder="Seu WhatsApp / Telefone (ex: 841234567)" required>
+                <input type="text" id="cliente-cidade" placeholder="Sua cidade ou bairro de entrega" required>
+                <button type="submit" class="btn-azul-full">Ativar Minha Conta & Desconto 10%</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 2: Cadastro Pago de Lojas Virtuais & Profissionais Liberais -->
+    <div class="modal-centro-overlay" id="modal-nova-loja">
+        <div class="modal-centro-box modal-largo">
+            <div class="carrinho-topo">
+                <h3>Criar Loja Virtual / Perfil Profissional</h3>
+                <button type="button" class="fechar-btn" onclick="fecharModalLoja()">✕</button>
+            </div>
+            <p class="modal-desc">Escolha o plano de assinatura para ter sua loja virtual exclusiva ou perfil de serviços dentro do <strong>Afta-place</strong>:</p>
+            <form id="form-cadastro-loja" class="form-modal" onsubmit="enviarCadastroLoja(event)">
+                <select id="loja-plano" required>
+                    <option value="">Selecione seu Plano de Acesso...</option>
+                    <option value="Plano Profissional Liberal (350 MT/mês)">Plano Profissional Liberal — 350 MT/mês (Serviços)</option>
+                    <option value="Plano Loja Inicial (500 MT/mês)">Plano Loja Inicial — 500 MT/mês (Até 30 produtos)</option>
+                    <option value="Plano Loja Pro (1.200 MT/mês)">Plano Loja Pro — 1.200 MT/mês (Produtos Ilimitados + Destaque)</option>
+                    <option value="Plano Grossista / Empresa (2.500 MT/mês)">Plano Grossista / Empresa — 2.500 MT/mês (Selo Atacado)</option>
+                </select>
+                <input type="text" id="loja-nome" placeholder="Nome da Loja ou Nome Profissional" required>
+                <input type="text" id="loja-responsavel" placeholder="Nome do proprietário / responsável" required>
+                <select id="loja-categoria" required>
+                    <option value="">Categoria principal...</option>
+                    <option value="vestuario">Vestuários</option>
+                    <option value="calcados">Calçados</option>
+                    <option value="cosmeticos">Cosméticos</option>
+                    <option value="perfumaria">Perfumarias</option>
+                    <option value="joalharia">Joalharias</option>
+                    <option value="eletronicos">Eletrônicos</option>
+                    <option value="mobilias">Mobílias</option>
+                    <option value="bazar">Bazares</option>
+                    <option value="ferragem">Ferragens</option>
+                    <option value="grossista">Grossistas (Venda a Grosso)</option>
+                    <option value="profissionais">Profissionais Liberais (Prestação de Serviços)</option>
+                </select>
+                <input type="tel" id="loja-telefone" placeholder="WhatsApp Comercial (ex: 84 / 86 / 87...)" required>
+                <input type="text" id="loja-cidade" placeholder="Cidade / Província (ex: Maputo, Beira, Nampula...)" required>
+                <button type="submit" class="btn-militar-full">Solicitar Ativação da Loja</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Carrega o Supabase primeiro e depois o script.js -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+</body>
+</html>
