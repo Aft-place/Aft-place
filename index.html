@@ -64,8 +64,8 @@
         <button type="button" class="cat-btn" onclick="mudarCategoria('mobilias', this)">Mobílias</button>
         <button type="button" class="cat-btn" onclick="mudarCategoria('bazar', this)">Bazares</button>
         <button type="button" class="cat-btn" onclick="mudarCategoria('ferragem', this)">Ferragens</button>
-        <button type="button" class="cat-btn tag-especial-grossista" onclick="mudarCategoria('grossista', this)">📦 Grossistas</button>
-        <button type="button" class="cat-btn tag-especial-servicos" onclick="mudarCategoria('profissionais', this)">🛠️ Profissionais Liberais</button>
+        <button type="button" class="cat-btn tag-especial-grossista" data-categoria="grossista" onclick="mudarCategoria('grossista', this)">📦 Grossistas</button>
+        <button type="button" class="cat-btn tag-especial-servicos" data-categoria="profissionais" onclick="mudarCategoria('profissionais', this)">🛠️ Profissionais Liberais</button>
     </nav>
 
     <!-- Banner Hero (Preto, Azul, Castanho e Verde Militar) -->
@@ -95,7 +95,7 @@
         <div class="eco-box eco-militar" onclick="mudarCategoria('profissionais', document.querySelector('.tag-especial-servicos'))">
             <span class="eco-tag">SERVIÇOS SOB DEMANDA</span>
             <h3>Profissionais Liberais</h3>
-            <p>Eletricistas, técnicos, designers, contabilistas e especialistas avaliados.</p>
+            <p>Contacte a Afta-place: recomendamos um profissional verificado e acompanhamos o serviço do início ao fim.</p>
         </div>
         <div class="eco-box eco-castanho" onclick="abrirModalCliente()">
             <span class="eco-tag">CLUBE FIDELIDADE</span>
@@ -113,6 +113,15 @@
             </div>
             <span id="contador-produtos" class="qtd-produtos"></span>
         </div>
+        <section class="aviso-servicos" id="aviso-servicos" style="display: none;" aria-labelledby="aviso-servicos-titulo">
+            <h3 id="aviso-servicos-titulo">Como funcionam os Serviços Profissionais</h3>
+            <ol class="passos-servico">
+                <li><strong>Contacte a Afta-place</strong> e descreva o serviço de que precisa.</li>
+                <li><strong>A Afta-place recomenda</strong> um profissional verificado da sua zona.</li>
+                <li><strong>Pague directamente à Afta-place</strong> — nunca ao profissional.</li>
+                <li><strong>Acompanhamos o serviço</strong> até ao fim, para a sua segurança.</li>
+            </ol>
+        </section>
         <div class="grid-produtos" id="vitrine-produtos"></div>
     </main>
 
@@ -134,8 +143,8 @@
             <div>
                 <h4>Para Lojistas & Profissionais</h4>
                 <ul>
-                    <li><a href="#" onclick="abrirModalLoja(); return false;">Abrir Loja Virtual Paga</a></li>
-                    <li><a href="#" onclick="abrirModalLoja(); return false;">Cadastrar Serviço Profissional</a></li>
+                    <li><a href="#" onclick="abrirModalLoja('lojista'); return false;">Abrir Loja Virtual Paga</a></li>
+                    <li><a href="#" onclick="abrirModalLoja('profissional'); return false;">Cadastrar como Profissional</a></li>
                 </ul>
             </div>
             <div>
@@ -145,7 +154,7 @@
                     <a href="https://instagram.com" target="_blank" rel="noopener" class="social-pill">Instagram</a>
                     <a href="https://facebook.com" target="_blank" rel="noopener" class="social-pill">Facebook</a>
                     <a href="https://tiktok.com" target="_blank" rel="noopener" class="social-pill">TikTok</a>
-                    <a href="https://wa.me/258840000000" target="_blank" rel="noopener" class="social-pill">WhatsApp</a>
+                    <a href="https://wa.me/258869440549" target="_blank" rel="noopener" class="social-pill">WhatsApp</a>
                 </div>
             </div>
         </div>
@@ -208,17 +217,53 @@
                 <h3>Criar Loja Virtual / Perfil Profissional</h3>
                 <button type="button" class="fechar-btn" onclick="fecharModalLoja()">✕</button>
             </div>
-            <p class="modal-desc">Escolha o plano de assinatura para ter sua loja virtual exclusiva ou perfil de serviços dentro do <strong>Afta-place</strong>:</p>
-            <form id="form-cadastro-loja" class="form-modal" onsubmit="enviarCadastroLoja(event)">
-                <select id="loja-plano" required>
-                    <option value="">Selecione seu Plano de Acesso...</option>
-                    <option value="Plano Profissional Liberal (350 MT/mês)">Plano Profissional Liberal — 350 MT/mês (Serviços)</option>
-                    <option value="Plano Loja Inicial (500 MT/mês)">Plano Loja Inicial — 500 MT/mês (Até 30 produtos)</option>
-                    <option value="Plano Loja Pro (1.200 MT/mês)">Plano Loja Pro — 1.200 MT/mês (Produtos Ilimitados + Destaque)</option>
-                    <option value="Plano Grossista / Empresa (2.500 MT/mês)">Plano Grossista / Empresa — 2.500 MT/mês (Selo Atacado)</option>
+            <p class="modal-desc">O cadastro no <strong>Afta-place</strong> é pago. Escolha se quer abrir uma loja ou oferecer serviços profissionais:</p>
+
+            <div class="tabs-cadastro" role="tablist" aria-label="Tipo de cadastro">
+                <button type="button" class="tab-cadastro ativo" data-tipo="lojista" role="tab" aria-selected="true" onclick="mudarTipoCadastro('lojista')">Sou Lojista</button>
+                <button type="button" class="tab-cadastro" data-tipo="profissional" role="tab" aria-selected="false" onclick="mudarTipoCadastro('profissional')">Sou Profissional</button>
+            </div>
+
+            <form id="form-cadastro-profissional" class="form-modal" onsubmit="enviarCadastroProfissional(event)" hidden>
+                <label class="campo-label" for="prof-categoria">Área de serviço</label>
+                <select id="prof-categoria" required></select>
+
+                <fieldset class="grupo-planos">
+                    <legend class="campo-label">Pacote</legend>
+                    <div class="planos-grid" id="pacotes-profissional"></div>
+                </fieldset>
+                <p class="resumo-preco" id="resumo-profissional" aria-live="polite"></p>
+
+                <label class="sr-only" for="prof-nome">Nome completo</label>
+                <input type="text" id="prof-nome" placeholder="Nome completo" required maxlength="120">
+                <label class="sr-only" for="prof-experiencia">Experiência</label>
+                <select id="prof-experiencia">
+                    <option value="">Anos de experiência...</option>
+                    <option value="Menos de 1 ano">Menos de 1 ano</option>
+                    <option value="1 a 3 anos">1 a 3 anos</option>
+                    <option value="3 a 5 anos">3 a 5 anos</option>
+                    <option value="Mais de 5 anos">Mais de 5 anos</option>
                 </select>
-                <input type="text" id="loja-nome" placeholder="Nome da Loja ou Nome Profissional" required>
-                <input type="text" id="loja-responsavel" placeholder="Nome do proprietário / responsável" required>
+                <label class="sr-only" for="prof-descricao">Serviços que oferece</label>
+                <textarea id="prof-descricao" rows="3" maxlength="600" placeholder="Descreva os serviços que oferece (ex: instalações, reparações, manutenção...)"></textarea>
+                <label class="sr-only" for="prof-telefone">WhatsApp</label>
+                <input type="tel" id="prof-telefone" placeholder="WhatsApp (ex: 84 / 86 / 87...)" required maxlength="20">
+                <label class="sr-only" for="prof-cidade">Cidade</label>
+                <input type="text" id="prof-cidade" placeholder="Cidade / Província onde trabalha" required maxlength="80">
+                <p class="nota-pagamento">Após o envio, a Afta-place verifica o seu perfil e envia os dados de pagamento. O perfil é activado depois da confirmação do pagamento.</p>
+                <button type="submit" class="btn-militar-full">Enviar Cadastro Profissional</button>
+            </form>
+
+            <form id="form-cadastro-loja" class="form-modal" onsubmit="enviarCadastroLoja(event)">
+                <fieldset class="grupo-planos">
+                    <legend class="campo-label">Plano da loja</legend>
+                    <div class="planos-grid" id="planos-loja"></div>
+                </fieldset>
+                <label class="sr-only" for="loja-nome">Nome da loja</label>
+                <input type="text" id="loja-nome" placeholder="Nome da Loja" required maxlength="120">
+                <label class="sr-only" for="loja-responsavel">Responsável</label>
+                <input type="text" id="loja-responsavel" placeholder="Nome do proprietário / responsável" required maxlength="120">
+                <label class="sr-only" for="loja-categoria">Categoria</label>
                 <select id="loja-categoria" required>
                     <option value="">Categoria principal...</option>
                     <option value="vestuario">Vestuários</option>
@@ -231,14 +276,42 @@
                     <option value="bazar">Bazares</option>
                     <option value="ferragem">Ferragens</option>
                     <option value="grossista">Grossistas (Venda a Grosso)</option>
-                    <option value="profissionais">Profissionais Liberais (Prestação de Serviços)</option>
                 </select>
-                <input type="tel" id="loja-telefone" placeholder="WhatsApp Comercial (ex: 84 / 86 / 87...)" required>
-                <input type="text" id="loja-cidade" placeholder="Cidade / Província (ex: Maputo, Beira, Nampula...)" required>
-                <button type="submit" class="btn-militar-full">Solicitar Ativação da Loja</button>
+                <label class="sr-only" for="loja-telefone">WhatsApp comercial</label>
+                <input type="tel" id="loja-telefone" placeholder="WhatsApp Comercial (ex: 84 / 86 / 87...)" required maxlength="20">
+                <label class="sr-only" for="loja-cidade">Cidade</label>
+                <input type="text" id="loja-cidade" placeholder="Cidade / Província (ex: Maputo, Beira, Nampula...)" required maxlength="80">
+                <p class="nota-pagamento">Após o envio, a Afta-place envia os dados de pagamento pelo WhatsApp. A loja é activada depois da confirmação do pagamento.</p>
+                <button type="submit" class="btn-militar-full">Solicitar Activação da Loja</button>
             </form>
         </div>
     </div>
+
+    <!-- Modal 3: Solicitar Serviço Profissional (mediado pela Afta-place) -->
+    <div class="modal-centro-overlay" id="modal-servico" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-servico">
+        <div class="modal-centro-box modal-largo">
+            <div class="carrinho-topo">
+                <h3 id="titulo-modal-servico">Solicitar Profissional via Afta-place</h3>
+                <button type="button" class="fechar-btn" onclick="fecharModalServico()" aria-label="Fechar">✕</button>
+            </div>
+            <p class="modal-desc">Por segurança, os clientes não contratam os profissionais directamente. A <strong>Afta-place recomenda</strong> um profissional verificado, <strong>recebe o pagamento</strong> e <strong>acompanha o serviço</strong> até ao fim.</p>
+            <form id="form-servico" class="form-modal" onsubmit="enviarSolicitacaoServico(event)">
+                <label class="campo-label" for="servico-pedido">Serviço pretendido</label>
+                <input type="text" id="servico-pedido" placeholder="Ex: Instalação eléctrica, contabilidade..." required maxlength="160">
+                <label class="sr-only" for="servico-descricao">Detalhes</label>
+                <textarea id="servico-descricao" rows="3" maxlength="600" placeholder="Descreva o que precisa, a data e o horário preferidos"></textarea>
+                <label class="sr-only" for="servico-nome">Nome</label>
+                <input type="text" id="servico-nome" placeholder="O seu nome" required maxlength="120">
+                <label class="sr-only" for="servico-telefone">Telefone</label>
+                <input type="tel" id="servico-telefone" placeholder="O seu WhatsApp / Telefone" required maxlength="20">
+                <label class="sr-only" for="servico-cidade">Cidade</label>
+                <input type="text" id="servico-cidade" placeholder="Cidade e bairro" required maxlength="80">
+                <p class="nota-pagamento">O pagamento é feito directamente à Afta-place. Nunca pague directamente ao profissional.</p>
+                <button type="submit" class="btn-militar-full">Contactar a Afta-place</button>
+            </form>
+        </div>
+    </div>
+
 
     <!-- Carrega o Supabase primeiro e depois o script.js -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
